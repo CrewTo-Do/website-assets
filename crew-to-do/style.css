@@ -184,3 +184,12 @@ details p { color: var(--quiet); }
   .foot nav { justify-content: center; }
   .foot .fine { margin-inline-start: 0; }
 }
+
+/* language picker with flags */
+.langpick { position: relative; }
+.lp-btn { display: flex; align-items: center; gap: 8px; color: var(--ink); background: var(--surface); border: 1px solid var(--stroke); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 15px; cursor: pointer; }
+.lp-btn svg { color: var(--quiet); }
+.flag { width: 22px; height: 16px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.08); flex: none; }
+.lp-list { position: absolute; top: calc(100% + 6px); inset-inline-end: 0; z-index: 50; list-style: none; margin: 0; padding: 6px; min-width: 190px; background: var(--surface); border: 1px solid var(--stroke); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.14); }
+.lp-list li { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; cursor: pointer; font-size: 15px; color: var(--ink); }
+.lp-list li:hover, .lp-list li:focus { background: rgba(172,204,20,.16); outline: none; }

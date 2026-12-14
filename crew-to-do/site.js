@@ -4,6 +4,9 @@
   var NAMES = { he: 'עברית', ar: 'العربية', en: 'English', ru: 'Русский', uk: 'Українська', de: 'Deutsch', es: 'Español', fr: 'Français', it: 'Italiano' };
   var ORDER = ['he', 'ar', 'en', 'ru', 'uk', 'de', 'es', 'fr', 'it'];
   var RTL = { he: 1, ar: 1 };
+  var FLAG = { he: 'il', ar: 'sa', en: 'us', ru: 'ru', uk: 'ua', de: 'de', es: 'es', fr: 'fr', it: 'it' };
+  var BASE = (function () { var s = document.querySelector('script[src*="/crew-to-do/site.js"]'); return s ? s.src.replace(/site\.js.*$/, '') : ''; })();
+  function flagImg(c) { var i = document.createElement('img'); i.className = 'flag'; i.alt = ''; i.width = 22; i.height = 16; i.src = BASE + 'img/flags/' + FLAG[c] + '.svg'; return i; }
 
   function pick() {
     var q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
@@ -39,6 +42,7 @@
     document.title = 'Crew To-Do - ' + t.tagline;
     if (window.SITE_ON_LANG) window.SITE_ON_LANG(lang); // legal pages
     sel.value = lang;
+    if (lpBtn) { lpBtn.replaceChild(flagImg(lang), lpBtn.firstChild); lpBtn.children[1].textContent = NAMES[lang]; }
     try { localStorage.setItem('ctd_lang', lang); } catch (e) {}
   }
 
@@ -53,6 +57,37 @@
     var u = new URL(location.href); u.searchParams.set('lang', sel.value);
     history.replaceState(null, '', u);
   });
+
+  // language picker with flags (emoji flags do not draw on Windows, so SVG)
+  var lpBtn = null;
+  var label = sel.closest('.lang');
+  if (label) {
+    var wrap = document.createElement('div'); wrap.className = 'langpick';
+    lpBtn = document.createElement('button'); lpBtn.type = 'button'; lpBtn.className = 'lp-btn';
+    lpBtn.setAttribute('aria-haspopup', 'listbox'); lpBtn.setAttribute('aria-expanded', 'false'); lpBtn.setAttribute('aria-label', 'Language');
+    lpBtn.appendChild(flagImg('en'));
+    lpBtn.appendChild(document.createElement('span'));
+    lpBtn.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>');
+    var list = document.createElement('ul'); list.className = 'lp-list'; list.setAttribute('role', 'listbox'); list.hidden = true;
+    ORDER.forEach(function (c) {
+      var li = document.createElement('li'); li.setAttribute('role', 'option'); li.tabIndex = 0; li.setAttribute('data-lang', c);
+      li.appendChild(flagImg(c));
+      var n = document.createElement('span'); n.textContent = NAMES[c]; n.dir = RTL[c] ? 'rtl' : 'ltr'; li.appendChild(n);
+      list.appendChild(li);
+    });
+    function openList(on) { list.hidden = !on; lpBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    function choose(c) {
+      openList(false); sel.value = c; sel.dispatchEvent(new Event('change')); lpBtn.focus();
+    }
+    lpBtn.addEventListener('click', function (e) { e.stopPropagation(); openList(list.hidden); });
+    list.addEventListener('click', function (e) { var li = e.target.closest('li'); if (li) choose(li.getAttribute('data-lang')); });
+    list.addEventListener('keydown', function (e) { var li = e.target.closest('li'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(li.getAttribute('data-lang')); } });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) openList(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openList(false); });
+    wrap.appendChild(lpBtn); wrap.appendChild(list);
+    label.parentNode.insertBefore(wrap, label);
+    label.style.display = 'none';
+  }
 
   document.getElementById('yr').textContent = new Date().getFullYear();
   apply(pick());
