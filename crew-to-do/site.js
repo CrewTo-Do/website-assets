@@ -2,7 +2,7 @@
 (function () {
   var I = window.SITE_I18N || {};
   var NAMES = { he: 'עברית', ar: 'العربية', en: 'English', ru: 'Русский', uk: 'Українська', de: 'Deutsch', es: 'Español', fr: 'Français', it: 'Italiano' };
-  var ORDER = ['he', 'ar', 'en', 'ru', 'uk', 'de', 'es', 'fr', 'it'];
+  var ORDER = ['en', 'de', 'fr', 'es', 'it', 'uk', 'ru', 'he', 'ar'];
   var RTL = { he: 1, ar: 1 };
   var FLAG = { he: 'il', ar: 'sa', en: 'us', ru: 'ru', uk: 'ua', de: 'de', es: 'es', fr: 'fr', it: 'it' };
   var BASE = (function () { var s = document.querySelector('script[src*="/crew-to-do/site.js"]'); return s ? s.src.replace(/site\.js.*$/, '') : ''; })();
@@ -41,6 +41,7 @@
     });
     document.title = 'Crew To-Do - ' + t.tagline;
     if (window.SITE_ON_LANG) window.SITE_ON_LANG(lang); // legal pages
+    if (window.SITE_ON_PRICES) window.SITE_ON_PRICES(lang); // prices by country
     sel.value = lang;
     if (lpBtn) { lpBtn.replaceChild(flagImg(lang), lpBtn.firstChild); lpBtn.children[1].textContent = NAMES[lang]; }
     try { localStorage.setItem('ctd_lang', lang); } catch (e) {}
