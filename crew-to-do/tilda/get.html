@@ -1,0 +1,51 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/CrewTo-Do/website-assets@ae3997ef754d0da3ab41dcac61418ea2ed170f72/crew-to-do/style.css">
+<style>.t-body,body{margin:0}#allrecords{font-family:inherit}</style>
+<script src="https://cdn.jsdelivr.net/gh/CrewTo-Do/website-assets@ae3997ef754d0da3ab41dcac61418ea2ed170f72/crew-to-do/i18n.js"></script>
+<script>document.body.classList.add('sub');</script>
+<header class="top">
+  <div class="wrap top-in">
+    <a href="/v2" class="brand"><img src="https://cdn.jsdelivr.net/gh/CrewTo-Do/website-assets@ae3997ef754d0da3ab41dcac61418ea2ed170f72/crew-to-do/img/logo.webp" alt="Crew To-Do" width="173" height="51"></a>
+    <div class="top-end">
+      <label class="lang" aria-label="Language">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <select id="langSel"></select>
+      </label>
+    </div>
+  </div>
+</header>
+<main class="status">
+  <div class="wrap">
+    <div class="status-card get-card">
+      <img class="status-hero" src="https://cdn.jsdelivr.net/gh/CrewTo-Do/website-assets@ae3997ef754d0da3ab41dcac61418ea2ed170f72/crew-to-do/img/kids-hero.webp" alt="" width="621" height="360">
+      <h1 data-i="tagline"></h1>
+      <p data-i="hero_sub"></p>
+      <div class="stores center-flex" data-stores></div>
+      <p class="fine" data-i="hero_free"></p>
+      <p class="get-kids"><a href="/v2#kids" data-i="nav_kids"></a></p>
+    </div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="/v2"><img src="https://cdn.jsdelivr.net/gh/CrewTo-Do/website-assets@ae3997ef754d0da3ab41dcac61418ea2ed170f72/crew-to-do/img/logo.webp" alt="Crew To-Do" width="136" height="40"></a>
+    <nav>
+      <a href="/v2-privacy" data-i="f_privacy"></a>
+      <a href="/v2-terms" data-i="f_terms"></a>
+      <a href="/v2-impressum" data-i="f_impressum"></a>
+      <a href="/v2-delete-account" data-i="f_delete"></a>
+      <a href="mailto:support@crew-to-do.com" data-i="f_contact"></a>
+    </nav>
+    <p class="fine">© <span id="yr"></span> Crew To-Do. <span data-i="f_rights"></span></p>
+  </div>
+</footer>
+<template id="storesTpl">
+  <a class="store" href="https://apps.apple.com/app/id6793484588" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+    <span><small data-i="store_ios_small"></small><b>App Store</b></span>
+  </a>
+  <a class="store" href="https://play.google.com/store/apps/details?id=com.crewtodo.app" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m17 8.4-3.6 3.6L17 15.6l4.1-2.3c.8-.5.8-1.6 0-2.1z"/><path fill="#4285F4" d="M3.6 2.3c.3-.2.8-.2 1.2 0L17 8.4 13.4 12z"/><path fill="#EA4335" d="M13.4 12 17 15.6 4.8 21.7c-.4.2-.9.2-1.2 0z"/></svg>
+    <span><small data-i="store_and_small"></small><b>Google Play</b></span>
+  </a>
+</template>
+<script src="https://cdn.jsdelivr.net/gh/CrewTo-Do/website-assets@ae3997ef754d0da3ab41dcac61418ea2ed170f72/crew-to-do/site.js"></script>
