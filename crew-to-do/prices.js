@@ -51,13 +51,23 @@
   function render() {
     var box = document.getElementById('premPrices'); if (!box) return;
     var t = T[lang] || T.en, c = country(), p = P[c] || P[FALLBACK];
+    function row(parent, label, value) {
+      var r = document.createElement('div'); r.className = 'price-row';
+      var a = document.createElement('span'); a.textContent = label;
+      var b = document.createElement('b'); b.textContent = value;
+      r.appendChild(a); r.appendChild(b); parent.appendChild(r);
+    }
+    function eq(v) { return '≈ ' + money(Math.round(v / 12 * 100) / 100, p[0]) + ' ' + t.pm; }
     box.innerHTML = '';
-    [[t.m, p[1], t.pm], [t.y, p[2], t.py], [t.t, p[3], t.py]].forEach(function (r) {
-      var row = document.createElement('div'); row.className = 'price-row';
-      var a = document.createElement('span'); a.textContent = r[0];
-      var b = document.createElement('b'); b.textContent = money(r[1], p[0]) + ' ' + r[2];
-      row.appendChild(a); row.appendChild(b); box.appendChild(row);
-    });
+    row(box, t.m, money(p[1], p[0]) + ' ' + t.pm);
+    row(box, t.y, money(p[2], p[0]) + ' ' + t.py);
+    var hint = document.createElement('div'); hint.className = 'price-eq'; hint.textContent = eq(p[2]); box.appendChild(hint);
+    var team = document.getElementById('teamPrices');
+    if (team) {
+      team.innerHTML = '';
+      row(team, t.y, money(p[3], p[0]) + ' ' + t.py);
+      var th = document.createElement('div'); th.className = 'price-eq'; th.textContent = eq(p[3]); team.appendChild(th);
+    }
     var free = document.getElementById('freePrice'); if (free) free.textContent = money(0, p[0]);
     var note = document.querySelector('[data-i="price_note"]'); if (note) note.textContent = t.note;
     var lab = document.getElementById('priceForLabel'); if (lab) lab.textContent = t.for;
