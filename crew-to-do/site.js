@@ -5,7 +5,7 @@
   var ORDER = ['en', 'de', 'fr', 'es', 'it', 'uk', 'ru', 'he', 'ar'];
   var RTL = { he: 1, ar: 1 };
   var FLAG = { he: 'il', ar: 'sa', en: 'us', ru: 'ru', uk: 'ua', de: 'de', es: 'es', fr: 'fr', it: 'it' };
-  var BASE = (function () { var s = document.querySelector('script[src*="/crew-to-do/site.js"]'); return s ? s.src.replace(/site\.js.*$/, '') : ''; })();
+  var BASE = (window.CTD_BASE || (function () { var s = document.querySelector('script[src*="/crew-to-do/site.js"]'); return s ? s.src.replace(/site\.js.*$/, '') : '/'; })());
   function flagImg(c) { var i = document.createElement('img'); i.className = 'flag'; i.alt = ''; i.width = 22; i.height = 16; i.src = BASE + 'img/flags/' + FLAG[c] + '.svg'; return i; }
 
   function pick() {
@@ -39,9 +39,33 @@
       var v = t[el.getAttribute('data-i-content')];
       if (v != null) el.setAttribute('content', v);
     });
+    const heading=document.querySelector('h1[data-i="tagline"]');
+    if(heading){
+      const cut=t.tagline.indexOf(".")+1;
+      const mark=document.createElement('em');
+      mark.textContent=t.tagline.slice(cut).trim();
+      heading.replaceChildren(t.tagline.slice(0,cut)+' ',mark);
+    }
+    if(lang==='he'){
+      document.querySelectorAll('h1[data-i="tagline"] em,[data-i="how3_t"],[data-i="f2_d"],[data-i="cta_sub"]').forEach(el=>{
+        const pieces=el.textContent.split('✓');
+        if(pieces.length!==2)return;
+        const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        icon.setAttribute('class','tick-mark');icon.setAttribute('viewBox','0 0 32 28');icon.setAttribute('role','img');icon.setAttribute('aria-label','סימון השלמה');
+        icon.innerHTML='<path d="M4 14.5 12 22 28 5" fill="none" stroke="currentColor" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round"/>';
+        el.replaceChildren(pieces[0],icon,pieces[1])
+      })
+    }
     document.title = 'Crew To-Do - ' + t.tagline;
     if (window.SITE_ON_LANG) window.SITE_ON_LANG(lang); // legal pages
     if (window.SITE_ON_PRICES) window.SITE_ON_PRICES(lang); // prices by country
+    document.querySelectorAll('a[href^="/"]').forEach(function(link){
+      const url = new URL(link.href);
+      if(url.origin === location.origin){
+        url.searchParams.set('lang',lang);
+        link.setAttribute('href',url.pathname+url.search+url.hash);
+      }
+    });
     sel.value = lang;
     if (lpBtn) { lpBtn.replaceChild(flagImg(lang), lpBtn.firstChild); lpBtn.children[1].textContent = NAMES[lang]; }
     try { localStorage.setItem('ctd_lang', lang); } catch (e) {}
@@ -76,7 +100,7 @@
       var n = document.createElement('span'); n.textContent = NAMES[c]; n.dir = RTL[c] ? 'rtl' : 'ltr'; li.appendChild(n);
       list.appendChild(li);
     });
-    function openList(on) { list.hidden = !on; lpBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    function openList(on) { if(on) requestAnimationFrame(function(){list.querySelector('[data-lang='+sel.value+']').focus()}); list.hidden = !on; lpBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
     function choose(c) {
       openList(false); sel.value = c; sel.dispatchEvent(new Event('change')); lpBtn.focus();
     }
@@ -93,3 +117,4 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
   apply(pick());
 })();
+
