@@ -3,7 +3,7 @@ const k={"en":["Hi Mia!","5 more tasks today","Morning","Brush teeth","Make the 
 const cache=new Map();
 function urlOf(name){const path='img/'+name+'.webp';return typeof assets==='undefined'?(window.CTD_BASE||'')+path:assets[path]}
 async function screenView(name,lang){
- const src=new Image();src.src=urlOf(name);
+ const src=new Image();src.crossOrigin='anonymous';src.src=urlOf(name);
  await Promise.all([src.decode(),document.fonts.load('700 28px Rubik','Abc'),document.fonts.load('500 24px Rubik','Abc'),document.fonts.load('700 26px Rubik',a[lang][0]),document.fonts.load('500 26px NotoArabic',a[lang][0])]);
  const cv=document.createElement('canvas'),w=cv.width=src.naturalWidth,h=cv.height=src.naturalHeight;
  const c=cv.getContext('2d');c.drawImage(src,0,0);
