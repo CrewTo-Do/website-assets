@@ -1,0 +1,79 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/CrewTo-Do/website-assets@ae3997ef754d0da3ab41dcac61418ea2ed170f72/crew-to-do/style.css">
+<style>.t-body,body{margin:0}#allrecords{font-family:inherit}</style>
+<script src="https://cdn.jsdelivr.net/gh/CrewTo-Do/website-assets@ae3997ef754d0da3ab41dcac61418ea2ed170f72/crew-to-do/i18n.js"></script>
+<script>document.body.classList.add('sub');</script>
+<header class="top">
+  <div class="wrap top-in">
+    <a href="/" class="brand"><img src="https://cdn.jsdelivr.net/gh/CrewTo-Do/website-assets@ae3997ef754d0da3ab41dcac61418ea2ed170f72/crew-to-do/img/logo.webp" alt="Crew To-Do" width="173" height="51"></a>
+    <div class="top-end">
+      <label class="lang" aria-label="Language">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <select id="langSel"></select>
+      </label>
+    </div>
+  </div>
+</header>
+<main class="status">
+  <div class="wrap">
+    <div class="status-card" id="delCard">
+      <img class="status-hero" src="https://cdn.jsdelivr.net/gh/CrewTo-Do/website-assets@ae3997ef754d0da3ab41dcac61418ea2ed170f72/crew-to-do/img/kids-hero.webp" alt="" width="621" height="360">
+      <div class="spinner" id="delSpin"></div>
+      <h1 id="delTitle"></h1>
+      <p id="delDesc"></p>
+    </div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="/"><img src="https://cdn.jsdelivr.net/gh/CrewTo-Do/website-assets@ae3997ef754d0da3ab41dcac61418ea2ed170f72/crew-to-do/img/logo.webp" alt="Crew To-Do" width="136" height="40"></a>
+    <nav>
+      <a href="/privacy" data-i="f_privacy"></a>
+      <a href="/terms" data-i="f_terms"></a>
+      <a href="/impressum" data-i="f_impressum"></a>
+      <a href="/delete-account" data-i="f_delete"></a>
+      <a href="mailto:support@crew-to-do.com" data-i="f_contact"></a>
+    </nav>
+    <p class="fine">© <span id="yr"></span> Crew To-Do. <span data-i="f_rights"></span></p>
+  </div>
+</footer>
+<script>
+(function () {
+  var D = {
+    en: { t: 'Processing…', d: 'Contacting the server, please wait.', okT: 'Account deleted', okD: 'Your account and all its data have been permanently erased. Goodbye, and thank you for being with us!', linkT: 'Link error', linkD: 'The link is invalid or has expired. Please request deletion again in the app.', netT: 'Connection error', netD: 'Could not reach the server. Check your internet connection and open the link again.' },
+    de: { t: 'Wird bearbeitet…', d: 'Verbindung zum Server, bitte warten.', okT: 'Konto gelöscht', okD: 'Dein Konto und alle Daten wurden endgültig gelöscht. Danke, dass du dabei warst!', linkT: 'Link-Fehler', linkD: 'Der Link ist ungültig oder abgelaufen. Bitte beantrage die Löschung erneut in der App.', netT: 'Verbindungsfehler', netD: 'Der Server ist nicht erreichbar. Prüfe deine Internetverbindung und öffne den Link erneut.' },
+    fr: { t: 'Traitement…', d: 'Connexion au serveur, veuillez patienter.', okT: 'Compte supprimé', okD: 'Votre compte et toutes ses données ont été définitivement effacés. Merci d’avoir été avec nous !', linkT: 'Erreur de lien', linkD: 'Le lien est invalide ou a expiré. Demandez à nouveau la suppression dans l’appli.', netT: 'Erreur de connexion', netD: 'Impossible de joindre le serveur. Vérifiez votre connexion et rouvrez le lien.' },
+    es: { t: 'Procesando…', d: 'Conectando con el servidor, espera un momento.', okT: 'Cuenta eliminada', okD: 'Tu cuenta y todos sus datos se han borrado definitivamente. ¡Gracias por estar con nosotros!', linkT: 'Error de enlace', linkD: 'El enlace no es válido o ha caducado. Solicita de nuevo la eliminación en la app.', netT: 'Error de conexión', netD: 'No se pudo conectar con el servidor. Revisa tu conexión y vuelve a abrir el enlace.' },
+    it: { t: 'Elaborazione…', d: 'Connessione al server, attendi.', okT: 'Account eliminato', okD: 'Il tuo account e tutti i dati sono stati cancellati definitivamente. Grazie per essere stato con noi!', linkT: 'Errore del link', linkD: 'Il link non è valido o è scaduto. Richiedi di nuovo l’eliminazione nell’app.', netT: 'Errore di connessione', netD: 'Impossibile raggiungere il server. Controlla la connessione e riapri il link.' },
+    uk: { t: 'Обробка…', d: 'Звʼязуємося з сервером, зачекайте.', okT: 'Акаунт видалено', okD: 'Ваш акаунт і всі дані остаточно видалено. Дякуємо, що були з нами!', linkT: 'Помилка посилання', linkD: 'Посилання недійсне або застаріло. Запросіть видалення ще раз у застосунку.', netT: 'Помилка зʼєднання', netD: 'Не вдалося звʼязатися з сервером. Перевірте інтернет і відкрийте посилання ще раз.' },
+    ru: { t: 'Обработка…', d: 'Связываемся с сервером, подождите.', okT: 'Аккаунт удалён', okD: 'Ваш аккаунт и все данные удалены навсегда. Спасибо, что были с нами!', linkT: 'Ошибка ссылки', linkD: 'Ссылка недействительна или устарела. Запросите удаление ещё раз в приложении.', netT: 'Ошибка соединения', netD: 'Не удалось связаться с сервером. Проверьте интернет и откройте ссылку ещё раз.' },
+    he: { t: 'מעבד…', d: 'מתחברים לשרת, רגע אחד.', okT: 'החשבון נמחק', okD: 'החשבון וכל הנתונים נמחקו לצמיתות. תודה שהייתם איתנו!', linkT: 'שגיאה בקישור', linkD: 'הקישור לא תקין או שפג תוקפו. בקשו שוב מחיקה מתוך האפליקציה.', netT: 'שגיאת חיבור', netD: 'לא הצלחנו להתחבר לשרת. בדקו את החיבור לאינטרנט ופתחו שוב את הקישור.' },
+    ar: { t: 'جارٍ المعالجة…', d: 'نتصل بالخادم، يرجى الانتظار.', okT: 'تم حذف الحساب', okD: 'تم حذف حسابك وجميع بياناته نهائيًا. شكرًا لأنك كنت معنا!', linkT: 'خطأ في الرابط', linkD: 'الرابط غير صالح أو انتهت صلاحيته. اطلب الحذف مرة أخرى من التطبيق.', netT: 'خطأ في الاتصال', netD: 'تعذّر الاتصال بالخادم. تحقّق من اتصالك بالإنترنت وافتح الرابط مرة أخرى.' }
+  };
+  var q = new URLSearchParams(location.search);
+  var token = q.get('token');
+  var lang = 'en', state = token ? 'wait' : 'link';
+  function render() {
+    var t = D[lang] || D.en;
+    var title = { wait: t.t, ok: t.okT, link: t.linkT, net: t.netT }[state];
+    var desc = { wait: t.d, ok: t.okD, link: t.linkD, net: t.netD }[state];
+    var h = document.getElementById('delTitle');
+    h.textContent = title; h.className = state === 'ok' ? 'ok' : (state === 'wait' ? '' : 'bad');
+    document.getElementById('delDesc').textContent = desc;
+    var hero = document.querySelector('#delCard .status-hero'); if (hero) hero.classList.toggle('sad', state === 'link' || state === 'net');
+    document.getElementById('delSpin').style.display = state === 'wait' ? '' : 'none';
+    document.title = title + ' - Crew To-Do';
+  }
+  var sent = false;
+  window.SITE_ON_LANG = function (l) {
+    lang = l; render();
+    if (state === 'wait' && !sent) {
+      sent = true;
+      var ql = (q.get('lang') || l).slice(0, 2).toLowerCase();
+      fetch('https://luvdyaqsgranqudaxfxg.supabase.co/functions/v1/delete-immediately?token=' + encodeURIComponent(token) + '&language=' + encodeURIComponent(ql), { method: 'GET' })
+        .then(function (r) { state = r.ok ? 'ok' : 'link'; render(); })
+        .catch(function () { state = 'net'; render(); });
+    }
+  };
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/gh/CrewTo-Do/website-assets@ae3997ef754d0da3ab41dcac61418ea2ed170f72/crew-to-do/site.js"></script>
