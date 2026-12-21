@@ -35,6 +35,13 @@
       var v = t[el.getAttribute('data-i')];
       if (v != null) el.textContent = v;
     });
+    // FAQ «как удалить аккаунт»: адрес страницы удаления — кликабельная ссылка
+    document.querySelectorAll('[data-i="faq_delete_a"]').forEach(function (el) {
+      var s = el.textContent, k = 'crew-to-do.com/delete-account', i = s.indexOf(k);
+      if (i < 0) return;
+      var a = document.createElement('a'); a.href = '/delete-account'; a.textContent = k;
+      el.replaceChildren(s.slice(0, i), a, s.slice(i + k.length));
+    });
     document.querySelectorAll('[data-i-content]').forEach(function (el) {
       var v = t[el.getAttribute('data-i-content')];
       if (v != null) el.setAttribute('content', v);
