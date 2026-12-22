@@ -20,15 +20,15 @@
   };
   var BY_LANG = { en: 'US', de: 'DE', fr: 'FR', es: 'ES', it: 'IT', uk: 'UA', ru: 'RU', he: 'IL', ar: 'SA' };
   var T = {
-    en: { m: 'Monthly', y: 'Yearly', t: 'Team (yearly)', pm: '/ mo', py: '/ yr', for: 'Prices for', note: 'Final price is shown in your app store and may differ slightly. Cancel anytime in one tap.' },
-    de: { m: 'Monatlich', y: 'Jährlich', t: 'Team (jährlich)', pm: '/ Monat', py: '/ Jahr', for: 'Preise für', note: 'Der Endpreis steht im App Store und kann leicht abweichen. Jederzeit mit einem Tipp kündbar.' },
-    fr: { m: 'Mensuel', y: 'Annuel', t: 'Équipe (annuel)', pm: '/ mois', py: '/ an', for: 'Prix pour', note: 'Le prix final s’affiche dans votre boutique et peut légèrement varier. Résiliable à tout moment en un geste.' },
-    es: { m: 'Mensual', y: 'Anual', t: 'Equipo (anual)', pm: '/ mes', py: '/ año', for: 'Precios para', note: 'El precio final aparece en tu tienda de apps y puede variar ligeramente. Cancela cuando quieras con un toque.' },
-    it: { m: 'Mensile', y: 'Annuale', t: 'Team (annuale)', pm: '/ mese', py: '/ anno', for: 'Prezzi per', note: 'Il prezzo finale è indicato nello store e può variare leggermente. Annulli quando vuoi con un tocco.' },
-    uk: { m: 'Місяць', y: 'Рік', t: 'Команда (рік)', pm: '/ міс', py: '/ рік', for: 'Ціни для', note: 'Остаточна ціна — у магазині застосунків, вона може трохи відрізнятися. Скасування будь-коли одним дотиком.' },
-    ru: { m: 'Месяц', y: 'Год', t: 'Команда (год)', pm: '/ мес', py: '/ год', for: 'Цены для', note: 'Итоговая цена — в магазине приложений, она может немного отличаться. Отмена в любой момент в одно касание.' },
-    he: { m: 'חודשי', y: 'שנתי', t: 'צוות (שנתי)', pm: '/ חודש', py: '/ שנה', for: 'מחירים עבור', note: 'המחיר הסופי מופיע בחנות האפליקציות ועשוי להשתנות מעט. ביטול בכל רגע בלחיצה אחת.' },
-    ar: { m: 'شهري', y: 'سنوي', t: 'الفريق (سنوي)', pm: '/ شهر', py: '/ سنة', for: 'الأسعار لـ', note: 'السعر النهائي يظهر في متجر التطبيقات وقد يختلف قليلًا. الإلغاء في أي وقت بنقرة واحدة.' }
+    en: { best: 'best value', m: 'Monthly', y: 'Yearly', t: 'Team (yearly)', pm: '/ mo', py: '/ yr', for: 'Prices for', note: 'Final price is shown in your app store and may differ slightly. Cancel anytime in one tap.' },
+    de: { best: 'am günstigsten', m: 'Monatlich', y: 'Jährlich', t: 'Team (jährlich)', pm: '/ Monat', py: '/ Jahr', for: 'Preise für', note: 'Der Endpreis steht im App Store und kann leicht abweichen. Jederzeit mit einem Tipp kündbar.' },
+    fr: { best: 'le plus avantageux', m: 'Mensuel', y: 'Annuel', t: 'Équipe (annuel)', pm: '/ mois', py: '/ an', for: 'Prix pour', note: 'Le prix final s’affiche dans votre boutique et peut légèrement varier. Résiliable à tout moment en un geste.' },
+    es: { best: 'la mejor opción', m: 'Mensual', y: 'Anual', t: 'Equipo (anual)', pm: '/ mes', py: '/ año', for: 'Precios para', note: 'El precio final aparece en tu tienda de apps y puede variar ligeramente. Cancela cuando quieras con un toque.' },
+    it: { best: 'il più conveniente', m: 'Mensile', y: 'Annuale', t: 'Team (annuale)', pm: '/ mese', py: '/ anno', for: 'Prezzi per', note: 'Il prezzo finale è indicato nello store e può variare leggermente. Annulli quando vuoi con un tocco.' },
+    uk: { best: 'найвигідніше', m: 'Місяць', y: 'Рік', t: 'Команда (рік)', pm: '/ міс', py: '/ рік', for: 'Ціни для', note: 'Остаточна ціна — у магазині застосунків, вона може трохи відрізнятися. Скасування будь-коли одним дотиком.' },
+    ru: { best: 'выгоднее всего', m: 'Месяц', y: 'Год', t: 'Команда (год)', pm: '/ мес', py: '/ год', for: 'Цены для', note: 'Итоговая цена — в магазине приложений, она может немного отличаться. Отмена в любой момент в одно касание.' },
+    he: { best: 'הכי משתלם', m: 'חודשי', y: 'שנתי', t: 'צוות (שנתי)', pm: '/ חודש', py: '/ שנה', for: 'מחירים עבור', note: 'המחיר הסופי מופיע בחנות האפליקציות ועשוי להשתנות מעט. ביטול בכל רגע בלחיצה אחת.' },
+    ar: { best: 'الأوفر', m: 'شهري', y: 'سنوي', t: 'الفريق (سنوي)', pm: '/ شهر', py: '/ سنة', for: 'الأسعار لـ', note: 'السعر النهائي يظهر في متجر التطبيقات وقد يختلف قليلًا. الإلغاء في أي وقت بنقرة واحدة.' }
   };
 
   function detect() {
@@ -61,6 +61,13 @@
     box.innerHTML = '';
     row(box, t.m, money(p[1], p[0]) + ' ' + t.pm);
     row(box, t.y, money(p[2], p[0]) + ' ' + t.py);
+    // Год выгоднее месяца: процент считаем по ценам страны (в большинстве стран 37%, как в приложении)
+    var save = Math.round((1 - p[2] / (p[1] * 12)) * 100);
+    if (save >= 10) {
+      var yr = box.lastChild; yr.classList.add('best');
+      var sv = document.createElement('span'); sv.className = 'save';
+      sv.textContent = '\u2212' + save + '% \u00b7 ' + t.best; yr.firstChild.appendChild(sv);
+    }
     var hint = document.createElement('div'); hint.className = 'price-eq'; hint.textContent = eq(p[2]); box.appendChild(hint);
     var team = document.getElementById('teamPrices');
     if (team) {

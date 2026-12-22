@@ -369,3 +369,7 @@ summary,.btn,.pill,.num,.shots button{font-weight:465;letter-spacing:.005em}
 .prem.team{background:linear-gradient(160deg,#173E8C,#1250BB)}
 .price-eq{font-size:14px;opacity:.8;padding:0 12px;text-align:end}
 @media(max-width:980px){.plans.three{grid-template-columns:1fr;max-width:520px}}
+
+/* Год: бейдж «−37% · выгоднее всего» (Шеф 22.12) */
+.price-row.best span{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.price-row .save{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;background:#ACCC14;color:#1F2A00;white-space:nowrap}
