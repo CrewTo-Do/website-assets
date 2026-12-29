@@ -62,6 +62,7 @@ section { padding: 72px 0; }
 .center-flex { justify-content: center; }
 .store { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; background: #17121F; border-radius: 14px; padding: 9px 18px 9px 14px; min-width: 172px; transition: transform .15s; }
 .store:hover { transform: translateY(-2px); }
+.store-web { background: #7B4FD6; }
 .store span { display: flex; flex-direction: column; line-height: 1.15; text-align: start; }
 .store small { font-size: 11px; opacity: .8; }
 .store b { font-size: 19px; font-weight: 600; }
